@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Wish</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-image: url("Image.jpg");
+      background-size: cover;
+      background-position: center;
+      font-family: "Poppins", sans-serif;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .card-wrapper {
+      text-align: center;
+      animation: fadeIn 2s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .heading {
+      font-size: 2rem;
+      color: #f5d76e;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    /* Music button */
+    .music-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      margin-bottom: 1.2rem;
+      border-radius: 999px;
+      border: 1px solid rgba(245,215,110,0.7);
+      background: rgba(0,0,0,0.45);
+      color: #f5d76e;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: 0.25s;
+    }
+
+    .music-btn:hover {
+      background: rgba(245,215,110,0.15);
+      transform: translateY(-2px);
+    }
+
+    .music-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff4d6a;
+      box-shadow: 0 0 8px rgba(255,77,106,0.8);
+      transition: 0.2s;
+    }
+
+    .music-dot.playing {
+      background: #4dff88;
+      box-shadow: 0 0 10px rgba(77,255,136,0.9);
+    }
+
+    /* CARD */
+    .card {
+      position: relative;
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle at center, #222 0%, #000 70%);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      background: conic-gradient(
+        #ffb6c1, #7fffd4, #f5d76e, #ffb6c1, #7fffd4
+      );
+      filter: blur(6px);
+      opacity: 0.7;
+      animation: rotate 8s linear infinite;
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0); }
+      to { transform: rotate(360deg); }
+    }
+
+    .flowers {
+      position: absolute;
+      inset: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .leaf {
+      position: absolute;
+      width: 70px;
+      height: 70px;
+      background: radial-gradient(circle at 20% 20%, #b3ffe6, #00a684);
+      border-radius: 100% 10% 80% 10%;
+    }
+
+    .leaf:nth-child(1) { top: 40px; left: 50px; transform: rotate(-30deg); }
+    .leaf:nth-child(2) { top: 40px; right: 50px; transform: scaleX(-1) rotate(-30deg); }
+    .leaf:nth-child(3) { bottom: 40px; left: 50px; transform: rotate(210deg); }
+    .leaf:nth-child(4) { bottom: 40px; right: 50px; transform: scaleX(-1) rotate(210deg); }
+
+    .bud {
+      position: absolute;
+      width: 55px;
+      height: 70px;
+      background: radial-gradient(circle, #ffeef2, #ff8fab);
+      border-radius: 60% 60% 50% 50%;
+      box-shadow: 0 0 12px rgba(255,182,193,0.7);
+    }
+
+    .bud:nth-child(5) { top: 60px; left: 80px; }
+    .bud:nth-child(6) { top: 60px; right: 80px; }
+    .bud:nth-child(7) { bottom: 60px; left: 80px; }
+    .bud:nth-child(8) { bottom: 60px; right: 80px; }
+
+    .text-block {
+      position: relative;
+      text-align: center;
+      z-index: 2;
+    }
+
+    .text-top {
+      font-size: 0.9rem;
+      letter-spacing: 0.2em;
+      color: #e0e0e0;
+      margin-bottom: 1.2rem;
+    }
+
+    .birthday {
+      font-size: 3rem;
+      font-weight: 700;
+      background: linear-gradient(45deg, #f5d76e, #ffb6c1, #7fffd4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.8rem;
+    }
+
+    .text-bottom {
+      font-size: 1.3rem;
+      color: #f5d76e;
+    }
+
+    /* PARTICLES */
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      animation: float 3s linear infinite;
+    }
+
+    @keyframes float {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-120vh); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <audio id="bg-music" loop>
+    <source src="happy-birthday-254480.mp3" type="audio/mpeg" />
+  </audio>
+
+  <div class="card-wrapper">
+    <h1 class="heading">Happy Birthday 🎉🎂</h1>
+
+    <button class="music-btn" id="music-toggle">
+      <span class="music-dot" id="music-dot"></span>
+      <span id="music-label">Play Music</span>
+    </button>
+
+    <div class="card" id="card">
+      <div class="flowers">
+        <div class="leaf"></div><div class="leaf"></div>
+        <div class="leaf"></div><div class="leaf"></div>
+
+        <div class="bud"></div><div class="bud"></div>
+        <div class="bud"></div><div class="bud"></div>
+
+        <div class="text-block">
+          <div class="text-top">Happy</div>
+          <div class="birthday">Birthday</div>
+          <div class="text-bottom">Donika</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function createParticle() {
+      const p = document.createElement("div");
+      p.classList.add("particle");
+
+      const size = Math.random() * 5 + 3;
+      p.style.width = p.style.height = size + "px";
+
+      p.style.left = Math.random() * window.innerWidth + "px";
+      p.style.top = window.innerHeight + "px";
+
+      p.style.background = `hsl(${Math.random() * 60 + 30}, 100%, 70%)`;
+
+      document.body.appendChild(p);
+
+      setTimeout(() => p.remove(), 3000);
+    }
+
+    setInterval(createParticle, 250);
+
+    // Card bounce
+    document.getElementById("card").addEventListener("click", () => {
+      card.style.transform = "scale(0.95)";
+      setTimeout(() => card.style.transform = "scale(1)", 150);
+      for (let i = 0; i < 10; i++) setTimeout(createParticle, i * 50);
+    });
+
+    // Music toggle
+    const music = document.getElementById("bg-music");
+    const toggleBtn = document.getElementById("music-toggle");
+    const dot = document.getElementById("music-dot");
+    const label = document.getElementById("music-label");
+
+    let playing = false;
+
+    toggleBtn.onclick = () => {
+      if (!playing) {
+        music.play();
+        dot.classList.add("playing");
+        label.textContent = "Pause Music";
+        playing = true;
+      } else {
+        music.pause();
+        dot.classList.remove("playing");
+        label.textContent = "Play Music";
+        playing = false;
+      }
+    };
+  </script>
+</body>
+</html>
